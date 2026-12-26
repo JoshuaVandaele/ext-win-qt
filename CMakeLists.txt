@@ -33,11 +33,13 @@ set(QT_MODULES qtbase qtsvg)
 set(QT_BUILD_TESTS OFF)
 set(QT_BUILD_EXAMPLES OFF)
 set(QT_UNITY_BUILD ON)
-set(QT_DISABLE_DEPRECATED_UP_TO 0x060803)
+set(QT_DISABLE_DEPRECATED_UP_TO 0x060C01)
 set(FEATURE_ltcg OFF)
 set(FEATURE_debug_and_release ON)
 set(FEATURE_gc_binaries ON)
 set(FEATURE_androiddeployqt OFF)
+set(FEATURE_harmonydeployqt OFF)
+set(FEATURE_wasmdeployqt OFF)
 set(FEATURE_windeployqt OFF)
 set(FEATURE_qmake OFF)
 set(INPUT_opengl no)
@@ -88,16 +90,17 @@ set(FEATURE_movie OFF)
 include(FetchContent)
 FetchContent_Declare(qt-meta
   GIT_REPOSITORY "https://code.qt.io/qt/qt5.git"
-  GIT_TAG "v6.8.3"
+  GIT_TAG "v6.12.1"
   GIT_SHALLOW TRUE
   GIT_SUBMODULES ${QT_MODULES}
   GIT_PROGRESS TRUE
 )
 FetchContent_MakeAvailable(qt-meta)
 
+# Qt 6.12.1's Gui unity build fails on Windows due to a macro collision.
+if(WIN32 AND TARGET Gui)
+  set_target_properties(Gui PROPERTIES UNITY_BUILD OFF)
+endif()
+
 install(CODE "set(QT_PDB_DIR \"${CMAKE_BINARY_DIR}/pdb\")")
 install(SCRIPT "${CMAKE_CURRENT_SOURCE_DIR}/post-install.cmake")
-
-
-
-
